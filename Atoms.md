@@ -11,6 +11,7 @@ Atoms are Jelly's built-in links. **z** will denote the only argument of a monad
  [`æ` atoms (arithmetic dyads)](#%C3%A6-atoms-arithmetic-dyads)  
  [`Œ` atoms (other monads)](#%C5%93-atoms-other-dyads)  
  [`œ` atoms (other dyads)](#%C5%93-atoms-other-dyads)  
+  [`ƒ` atoms (custom)](#%C6%92-atoms-custom)
 
 ## Single-byte nilads
 Symbol|Function
@@ -297,3 +298,7 @@ Symbol|Function
 `œṗ`|Partition **y** at all truthy indices of **x**.
 `œp`|Partition **y** at all truthy indices of **x**, without keeping the borders.
 `œṡ`|Split **x** at the first occurrence of **y**.
+
+## `ƒ` atoms (custom)
+`ƒB`|Check if **z** is a palindrome.
+`ƒR`|Range; generate all primes between **x** and **y**.
