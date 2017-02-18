@@ -25,3 +25,7 @@
   * Example: `ß` (recurse), `ç` (last link as dyad).
 * Double-letter quicks should **start with `Ð`**.
   * Example: `Ðf` (keep all elements satisfying a condition).
+
+## Custom atoms
+* Custom atoms added by me (@GolfingSuccess) are 2 bytes in length and start with `ƒ`.
+ * Example: `ƒB` (check if palindrome), `ƒR` (inclusive prime range from x to y).
