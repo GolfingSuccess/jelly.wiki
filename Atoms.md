@@ -300,5 +300,7 @@ Symbol|Function
 `œṡ`|Split **x** at the first occurrence of **y**.
 
 ## `ƒ` atoms (custom)
+Symbol|Function
+------|--------
 `ƒB`|Check if **z** is a palindrome.
 `ƒR`|Range; generate all primes between **x** and **y**.
