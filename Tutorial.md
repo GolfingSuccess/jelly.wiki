@@ -84,6 +84,12 @@ A **string** is a list of characters in Jelly. A string literal consists of `“
 
 As a special shortcut, a two-character string literal consists of `⁾`, followed by any two characters in the code page. This means you can write e.g.&nbsp;`“[]”` as `⁾[]`.
 
+Another shortcut, `⁽` is also available to cut a byte or two from some relatively small integers.  
+The two bytes following `⁽` are evaluated as a base-250 number using the 1-based code-page indexes as digits and then mapped onto a split range: `[1001=⁽¡¡, 1002=⁽¡¢, ..., 32249=⁽|ẏ, 32250=⁽|ż] + [-31349=⁽}¡, -31348=⁽}¢, ..., -101=⁽żẏ, -100=⁽żż]`  
+[Here](https://tio.run/nexus/jelly#RZJXU1NRFIXf@RX2hiUGKYoK9t6wV1TE3ivYhhtKMAE1ZIaACgZIwqgBSSDk7HMDmTnn5swN/2KdPxLPjDP6tPfDmrVm7f2VGqsrPTJUW6/bhrQ1JzIeJy8yZmsp5BrK3WxzvcjUlYG1eys9sIO67ZsYEaNiTMREXCTED5EUkyIj5kRe@5KyS/rlZxmSETlQ6JPD8rtMyHE55aTcrEzJrGSFsJxftHjJ0mXLV6xctXpN@dp16zd4NnorNlVWVdds3lK7ddv2uvodO3ft3rN33/4DBw8dPnL02PETDSdPnT5z9tz5CxcvXb7SePXa9aYbzTdv3b5z9979Bw8fPX7y9NnzFy9ftbS@fvP23XsxK6YEibSY1taMtkyXWW1ltcW0Rdri2rK1lTMFtTWvLOVXARVSYTWgU5NqSMVUUqXdWDGsuosR1VeMFhNqsJgqplV8IVrMLfjUxELQjYNHwTrAesAZWAx2ACwNNgvygbpg94C@gEZBSdgx0Dx4N@wZ8D43AeZzjDrg9IMNO8Zm1Jly8qA2UIc7CeoHDYCioJ/gXeAB8I8FG3wErBOsF5zA4uYRYNNgWVA7yA@7F/QVNAaagB0H5cE/wM6Ah91x8zrHqINOBOy7Y2zGCibKAnW6v0ER0CBoBPQL3A8eBP9UyBkUysqrvDUGDP9/MGToHxeNZrY2/UWjzAmYe5ouJoqiIuPkS6VShdfg8gc) is a program to translate to these literals, although do note that a few numbers may be made in a shorter way, depending on their surroundings (for example `2000=⁽¤ż`, could be `2ȷ`; and `-255=⁽ż^` could be `⁹C`).
+
+
+
 #### 3.1.3&emsp;List terminators
 
 A comma-separated list of literals forms a list literal. For example, `”a,”b` and `“ab”` are identical. Square brackets (`[]`) may be used to form lists of lists, such as `[12,”a],4ȷ`.
@@ -200,11 +206,13 @@ The link we wrote is, itself, actually a chain containing a single chain.
 
 Suppose that we want to calculate `(1-n)+(1-n)(n/2)` instead. The dyadic chain `+×` should help: by the [chaining rules](#how-do-we-walk-down-the-chain-1), it calculates `λ+(λ×ρ)`, which looks a lot like what we need. However, simply replacing `+` by `+×` in our program won’t do: `C+×H` is a 1,2,2,1-chain – *complement, then add (the argument), then multiply by its half* – computing `((1-n)+n)×(n/2)`.
 
-We want Jelly to treat `+×` as a unit, and make a 1,2,1-chain of the sub-chains `C`, `+×`, and `H`. **Multi-chain links** let us do just that! To construct them, we use the **chain separators** `øµð`: in the image above, they would introduce a new blue rectangle, of arity 0, 1 and 2, respectively. In our case, we can group the chains the way we want by writing `Cð+×µH`:
+We want Jelly to treat `+×` as a unit, and make a 1,2,1-chain of the sub-chains `C`, `+×`, and `H`. **Multi-chain links** let us do just that! To construct them, we use the **chain separators** `øµðɓ`: in the image above, they would introduce a new blue rectangle, of arity 0, 1, 2 and 2<sup>\*</sup>, respectively. In our case, we can group the chains the way we want by writing `Cð+×µH`:
 
 <img align="center" alt="Structure of Cð+×µH" src="http://i.stack.imgur.com/GWGS5.png" />
 
 There’s no way to nest these things even further. You’ll have to define multiple links, instead.
+
+\* `ɓ` is a version of `ð` which also swaps the left and right arguments.
 
 ### 5.1&emsp;Monadic chains of monadic chains
 
