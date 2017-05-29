@@ -11,7 +11,7 @@ Atoms are Jelly's built-in links. **z** will denote the only argument of a monad
  [`æ` atoms (arithmetic dyads)](#%C3%A6-atoms-arithmetic-dyads)  
  [`Œ` atoms (other monads)](#%C5%92-atoms-other-monads)  
  [`œ` atoms (other dyads)](#%C5%93-atoms-other-dyads)  
-  [`ƒ` atoms (custom)](#%C6%92-atoms-custom)
+ [`ƒ` atoms (custom)](#%C6%92-atoms-custom)
 
 ## Single-byte nilads
 Symbol|Function
