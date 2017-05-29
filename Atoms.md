@@ -9,9 +9,9 @@ Atoms are Jelly's built-in links. **z** will denote the only argument of a monad
  [`Ø` atoms (assorted nilads)](#%C3%98-atoms-assorted-nilads)  
  [`Æ` atoms (arithmetic monads)](#%C3%86-atoms-arithmetic-monads)  
  [`æ` atoms (arithmetic dyads)](#%C3%A6-atoms-arithmetic-dyads)  
- [`Œ` atoms (other monads)](#%C5%93-atoms-other-dyads)  
+ [`Œ` atoms (other monads)](#%C5%92-atoms-other-monads)  
  [`œ` atoms (other dyads)](#%C5%93-atoms-other-dyads)  
- [`ƒ` atoms (custom)](#%C6%92-atoms-custom)
+  [`ƒ` atoms (custom)](#%C6%92-atoms-custom)
 
 ## Single-byte nilads
 Symbol|Function
@@ -140,13 +140,13 @@ Symbol|Function
 `x`|Times; repeat the elements of **x** **y** times.
 `y`|Translate the elements of **y** according to the mapping in **x**.
 `z`|Zip; transpose **x** with filler **y**.
-`|`|Bitwise OR.
+`\|`|Bitwise OR.
 `⁼`|Equals. Does not vectorize.
 `⁻`|Not equals. Does not vectorize.
 `ạ`|Absolute difference.
 `ḅ`|Convert from base **y** to integer.
 `ḍ`|If **x** divides **y**, then **1**, else **0**.
-`ị`|Return the element of **y** at index **x**.
+`ị`|Return the element of **y** at index **x % len(y)**.
 `ḷ`|Left argument; return **x**.
 `ṃ`|Base decompression; convert **x** to base length(**y**) then index into **y**.
 `ọ`|Order, multiplicity, valuation; how many times is **x** divisible by **y**?
@@ -158,7 +158,7 @@ Symbol|Function
 `ċ`|Count the occurrences of **y** in **x**.
 `ḟ`|Filter; remove the elements from **x** that are in **y**.
 `ḣ`|Head; return `x[:y]`.
-`ṁ`|Mold; reshape the content of **x** like the content of **y**.
+`ṁ`|Mold; reshape the content of **x** like the content of **y**. Reuses the content of **x** if necessary.
 `ȯ`|Logical OR. Does not vectorize.
 `ṗ`|Cartesian power.
 `ṙ`|Rotate **x** **y** units to the left.
@@ -178,6 +178,7 @@ Symbol|Function
 `ØC`|Consonants; yield `'BCDFGHJKLMNPQRSTVWXYZbcdfghjklmnpqrstvwxyz'`.
 `ØD`|Digits; yield `'0123456789'`.
 `ØH`|Hexadecimal digits; yield `'0123456789ABCDEF'`.
+`ØJ`|Jelly's codepage.
 `ØP`|Pi
 `ØQ`|Qwerty; yield `['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM']`.
 `ØV`|Yield `'ṘV'` (a cheat for writing a [quine](http://jelly.tryitonline.net/#code=4oCcw5hW4oCd4bmYVg&input=).)
@@ -243,6 +244,7 @@ Symbol|Function
 `æ%`|Symmetric modulo **2y**; map **x** in the interval **(&minus;y, y]**. Try [`100Ræ%4`](http://jelly.tryitonline.net/#code=MTAwUsOmJTQ&input=&args=&debug=on) to get the hang of it.
 `æ*`|Matrix power.
 `æA`|Arctangent with two arguments, i.e., `atan2()`.
+`æR`|Inclusive prime range, from **x** to **y**.
 `æi`|Modular inverse of **x**, modulo **y**, or if none exists, **0**.
 `æl`|Lowest common multiple (LCM).
 `ær`|Round **x** to the nearest multiple of **10<sup>&minus;y</sup>**.
@@ -260,11 +262,13 @@ Symbol|Function
 `Œ?`|Shortest permutation of items `[1,2,...,N]` which would yield **z** via `Œ¿`.
 `ŒB`|Bounce; yield `z[:-1] + z[::-1]`. Vectorizes at depth 1.
 `ŒḄ`|Bounce; yield `z[:-1] + z[::-1]`. Does not vectorize.
+`ŒḂ`|Check if **z** is a palindrome. For integers, short for `DŒḂ$`.
 `ŒD`|Diagonals of a matrix. Starts with the main diagonal.
+`ŒG`|GET request **z**. `http://` is prepended by default.
 `Œc`|Unordered pairs (`œc2`).
 `Œċ`|Unordered pairs with replacement (`œċ2`).
-`Œl`|Lower case.
 `Œg`|Group runs of equal elements.
+`Œl`|Lower case.
 `Œr`|Run-length encode. `“aab”Œr` is `[['a', 2], ['b', 1]]`.
 `Œṙ`|Run-length decode. Right inverse of `Œr`.
 `Œs`|Swap case.
@@ -278,7 +282,7 @@ Symbol|Function
 `ŒR`|List from &minus;abs(**z**) to abs(**z**) inclusive (shorthand for `Ar@N$`).
 `ŒṘ`|Python's string representation.
 `ŒT`|Format time: Let the last three bits of **z** be `abc`. If `a` is 1, include the time; if `b` is 1, include the minute; if `c` is 1, include the second.
-`ŒV`|Eval python code **z**.
+`ŒV`|Evaluate Python code **z**.
 
 ## `œ` atoms (other dyads)
 Symbol|Function
@@ -292,7 +296,7 @@ Symbol|Function
 `œl`|Trim all elements of **y** from the left side of **x**.
 `œr`|Trim all elements of **y** from the right side of **x**.
 `œs`|Split **x** into **y** chunks of similar lengths.
-`œ|`|Multiset union.
+`œ\|`|Multiset union.
 `œS`|After sleeping for **y** seconds, return **x**.
 `œṣ`|Split **x** around sublists equal to **y**.
 `œċ`|Combinations with replacement.
